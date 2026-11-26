@@ -95,7 +95,9 @@ const COPY_LINK_URL = {
   indicator: "Copy link URL to Clipboard",
   linkActivator(link) {
     // SVG links have an SVGAnimatedString href; resolve it to a plain URL string.
-    let url = link.href?.baseVal != null ? new URL(link.href.baseVal, document.baseURI).href : link.href;
+    let url = link.href?.baseVal != null
+      ? new URL(link.href.baseVal, document.baseURI).href
+      : link.href;
     if (url != null) {
       if (url.slice(0, 7) === "mailto:") url = url.slice(7);
       HUD.copyToClipboard(url);
@@ -177,8 +179,14 @@ const HintCoordinator = {
   willHandleMessage(messageType) {
     // A fixed list, so a message can never call any other method on HintCoordinator.
     const always = ["activateMode", "getHintDescriptors", "exit"];
-    const whileActive = ["setOpenLinkMode", "activateActiveHintMarker", "rotateHints", "updateKeyState"];
-    return always.includes(messageType) || (this.linkHintsMode != null && whileActive.includes(messageType));
+    const whileActive = [
+      "setOpenLinkMode",
+      "activateActiveHintMarker",
+      "rotateHints",
+      "updateKeyState",
+    ];
+    return always.includes(messageType) ||
+      (this.linkHintsMode != null && whileActive.includes(messageType));
   },
 
   sendMessage(messageType, request) {

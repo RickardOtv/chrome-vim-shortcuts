@@ -721,7 +721,6 @@ const sendRequestHandlers = {
       firefoxVersion: await bgUtils.getFirefoxVersion(),
     };
   },
-
 };
 
 Utils.addChromeRuntimeOnMessageListener(

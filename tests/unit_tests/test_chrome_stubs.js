@@ -33,14 +33,11 @@ const createStorageAPI = (areaName) => {
       chrome.runtime.lastError = undefined;
       if (keysArg == null) {
         return globalThis.structuredClone(this.store);
-      } else if (typeof keysArg == "string") {
-        const result = {};
-        result[keysArg] = globalThis.structuredClone(this.store[keysArg]);
-        return result;
       } else {
+        // Like Chrome, return only the keys which are present.
         const result = {};
-        for (key of keysArg) {
-          result[key] = globalThis.structuredClone(this.store[key]);
+        for (const key of [keysArg].flat()) {
+          if (key in this.store) result[key] = globalThis.structuredClone(this.store[key]);
         }
         return result;
       }

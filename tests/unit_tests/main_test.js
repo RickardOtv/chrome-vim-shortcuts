@@ -65,7 +65,6 @@ context("createTab command", () => {
     assert.equal("https://example.com", tabCreated.url);
   });
 
-
   should("open the browser's new tab page", async () => {
     await Settings.set("newTabDestination", Settings.newTabDestinations.browserNewTabPage);
     await BackgroundCommands.createTab(requestStub);

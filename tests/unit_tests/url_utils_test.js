@@ -58,7 +58,6 @@ context("convertToUrl", () => {
   });
 });
 
-
 context("hasChromeProtocol", () => {
   should("detect chrome prefixes of URLs", () => {
     assert.isTrue(UrlUtils.hasChromeProtocol("about:foobar"));

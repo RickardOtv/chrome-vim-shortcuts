@@ -22,7 +22,6 @@ context("TabRecency", () => {
       const expected = [2, 3, 1];
       assert.equal(expected, tabRecency.getTabsByRecency());
     });
-
   });
 
   should("navigate actions are queued until state from storage is loaded", async () => {

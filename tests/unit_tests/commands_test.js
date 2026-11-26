@@ -58,9 +58,11 @@ context("KeyMappingsParser", () => {
   });
 
   should("parse option values surrounded by quotes", () => {
-    const { keyToRegistryEntry } = KeyMappingsParser.parse('map v scrollDown query="a b"');
+    const { keyToRegistryEntry } = KeyMappingsParser.parse(
+      'map v LinkHints.activateMode action="a b"',
+    );
     const entry = keyToRegistryEntry["v"];
-    assert.equal({ query: "a b" }, entry.options);
+    assert.equal({ action: "a b" }, entry.options);
   });
 
   should("parse options using all 3 syntaxes", () => {

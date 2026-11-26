@@ -176,11 +176,11 @@ function getSettingsFromForm() {
 
 function getValidationErrors() {
   const results = {};
-  let text, parsed;
+  let text;
 
   // keyMappings field.
   text = getOptionEl("keyMappings").value.trim();
-  parsed = KeyMappingsParser.parse(text);
+  const parsed = KeyMappingsParser.parse(text);
   if (parsed.validationErrors.length > 0) {
     results["keyMappings"] = parsed.validationErrors.join("\n");
   }
